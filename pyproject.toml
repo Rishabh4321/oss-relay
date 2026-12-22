@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oss-relay"
+version = "0.1.0"
+description = "Contribute to GitHub from locked-down corporate networks: fork, branch, commit and open a PR entirely through the GitHub REST API."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rishabh4321" }]
+keywords = [
+    "github",
+    "cli",
+    "rest-api",
+    "pull-request",
+    "corporate-network",
+    "proxy",
+    "gh",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+# No runtime dependencies: the only external requirement is the `gh` CLI,
+# which is invoked as a subprocess and keeps its own credentials.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+oss-relay = "oss_relay.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rishabh4321/oss-relay"
+Issues = "https://github.com/Rishabh4321/oss-relay/issues"
+
+[tool.setuptools]
+packages = ["oss_relay"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
