@@ -7,7 +7,7 @@ nothing but the GitHub REST API. It never speaks the git protocol, so it works
 on networks where `git clone` / `git push` to github.com are blocked.
 
 It is a productization of two shell scripts that were actually used to land real
-pull requests from an Infosys-managed Windows laptop behind Zscaler.
+pull requests from a locked-down corporate Windows laptop where the git protocol is blocked.
 
 ---
 
@@ -207,7 +207,7 @@ Yes — Python 3.10 or newer, plus the `gh` CLI on `PATH`. Nothing else.
 
 `oss-relay` (and the two shell scripts it was built from) was used on
 **2026-12-23** to open pull requests to **python-openxml/python-docx** from an
-Infosys-managed network where the git protocol is blocked — for example
+locked-down corporate network where the git protocol is blocked — for example
 [PR #1693](https://github.com/python-openxml/python-docx/pull/1693), which fixes
 deprecated `style_id` lookups in the Quickstart. That is the entire track record:
 it is a small tool that does one job on one kind of network.
