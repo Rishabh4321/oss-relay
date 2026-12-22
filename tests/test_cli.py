@@ -336,7 +336,7 @@ def test_push_no_normalize_keeps_crlf(monkeypatch, tmp_path):
 
 def test_push_refuses_the_wrong_account(monkeypatch, tmp_path, capsys):
     local, message, pr_body = make_inputs(tmp_path)
-    fake = install_fake_gh(monkeypatch, lambda cmd: "rishabh-s03_infosys")
+    fake = install_fake_gh(monkeypatch, lambda cmd: "test-user")
 
     rc = cli.main(push_argv(local, message, pr_body, "--account", "Rishabh4321"))
 
